@@ -42,7 +42,7 @@ export const TIMESERIES_CONSTANTS = {
   toolboxTop: 0,
   toolboxRight: 5,
   dataZoomStart: 0,
-  dataZoomEnd: 100,
+  dataZoomEnd: 5,
   yAxisLabelTopOffset: 20,
   extraControlsOffset: 22,
 };
