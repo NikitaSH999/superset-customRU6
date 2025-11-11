@@ -1,0 +1,67 @@
+name: Build Superset RU Image
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  IMAGE_NAME: kiwunaka/superset
+  RELEASE_TAG: 6.0-ru
+  LATEST_RU_TAG: latest-ru
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.18.1
+
+      - name: Install frontend dependencies
+        working-directory: superset-frontend
+        run: npm ci
+
+      - name: Build frontend translations
+        working-directory: superset-frontend
+        run: npm run build-translation
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install translation tooling
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements/translations.txt
+
+      - name: Compile Russian backend translations
+        run: pybabel compile -d superset/translations -l ru --use-fuzzy
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          push: true
+          tags: |
+            ${{ env.IMAGE_NAME }}:${{ env.RELEASE_TAG }}
+            ${{ env.IMAGE_NAME }}:${{ env.LATEST_RU_TAG }}
+          build-args: |
+            BUILD_TRANSLATIONS=true

@@ -26,6 +26,7 @@ import sys
 
 from celery.schedules import crontab
 from flask_caching.backends.filesystemcache import FileSystemCache
+from superset.translations.utils import get_language_pack
 
 logger = logging.getLogger()
 
@@ -72,6 +73,17 @@ CACHE_CONFIG = {
 }
 DATA_CACHE_CONFIG = CACHE_CONFIG
 THUMBNAIL_CACHE_CONFIG = CACHE_CONFIG
+
+
+def override_bootstrap_locale(data):
+    """Ensure short ru locale resolves to full ru_RU for async language loading."""
+    if data.get("locale") == "ru":
+        data["locale"] = "ru_RU"
+        data["language_pack"] = get_language_pack("ru_RU")
+    return data
+
+
+COMMON_BOOTSTRAP_OVERRIDES_FUNC = override_bootstrap_locale
 
 
 class CeleryConfig:

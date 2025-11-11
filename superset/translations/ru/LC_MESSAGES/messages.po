@@ -189,17 +189,17 @@ msgstr "!= (не равно)"
 
 # Poedit выдает ошибку из-за ведущего символа %. Но перевод работает в
 # Superset нормально.
-#, python-format
+#, no-python-format
 msgid "% calculation"
-msgstr "Расчет долей"
+msgstr "% calculation ? ?????????? ??????????"
 
-#, python-format
+#, no-python-format
 msgid "% of parent"
-msgstr "% родителя"
+msgstr "% of parent ? ??????? ?? ????????"
 
-#, python-format
+#, no-python-format
 msgid "% of total"
-msgstr "% итого"
+msgstr "% of total ? ??????? ?? ?????"
 
 #, python-format
 msgid "%(dialect)s cannot be used as a data source for security reasons."
@@ -4687,7 +4687,7 @@ msgstr "Дублировать"
 
 #, fuzzy, python-format
 msgid "Duplicate role %(name)s"
-msgstr "Повторяющееся имя столбца(ов): %(columns)s"
+msgstr "Дубликат роли %(name)s"
 
 msgid "Duplicate tab"
 msgstr "Дублировать вкладку"
@@ -6303,7 +6303,7 @@ msgstr "Недопустимый формат JSON"
 
 #, fuzzy, python-format
 msgid "Invalid SQL: %(error)s"
-msgstr "Недопустимая numpy функция: %(operator)s"
+msgstr "Недопустимый SQL: %(error)s"
 
 #, python-format
 msgid "Invalid advanced data type: %(advanced_data_type)s"
@@ -9422,7 +9422,7 @@ msgstr "Выполняется"
 
 #, fuzzy, python-format
 msgid "Running block %(block_num)s out of %(block_count)s"
-msgstr "Выполняется запрос %(statement_num)s из %(statement_count)s"
+msgstr "Выполняется блок %(block_num)s из %(block_count)s"
 
 msgid "SAT"
 msgstr "СБ"
@@ -10153,7 +10153,7 @@ msgstr "Версия сервиса"
 
 #, fuzzy, python-format
 msgid "Set %s as default datetime column"
-msgstr "Дата/время по умолчанию"
+msgstr "Сделать %s столбцом даты по умолчанию"
 
 msgid "Set auto-refresh interval"
 msgstr "Задать интервал обновления"
