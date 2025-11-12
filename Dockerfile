@@ -134,8 +134,10 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     . /app/.venv/bin/activate && /app/docker/pip-install.sh --requires-build-essential -r requirements/translations.txt
 
 COPY superset/translations/ /app/translations_mo/
-RUN if [ "$BUILD_TRANSLATIONS" = "true" ]; then \
-        pybabel compile -d /app/translations_mo | true; \
+# Keep only locales that are verified to compile (English fallback + Russian custom) to avoid upstream placeholder errors
+RUN find /app/translations_mo -mindepth 1 -maxdepth 1 -type d ! -name 'en' ! -name 'ru' -exec rm -rf {} + && \
+    if [ "$BUILD_TRANSLATIONS" = "true" ]; then \
+        pybabel compile -d /app/translations_mo -l en -l ru; \
     fi; \
     rm -f /app/translations_mo/*/*/*.po; \
     rm -f /app/translations_mo/*/*/*.json;
